@@ -4,8 +4,8 @@ Target: v1.0.0 | Status: In progress
 
 - [x] 00 — Repository connection
 - [x] 01 — Repository setup (human approved; settings follow-up pending)
-- [ ] 02 — Methodology documentation (files created; human approval pending)
-- [ ] 03 — Define (5 prompts)
+- [x] 02 — Methodology documentation (human approved)
+- [ ] 03 — Define (5 prompts created; human approval pending)
 - [ ] 04 — Prepare (6 prompts)
 - [ ] 05 — Build (6 prompts)
 - [ ] 06 — Review (3 prompts)
@@ -29,11 +29,19 @@ Target: v1.0.0 | Status: In progress
 - [x] Human approval
 
 ## Next action
-Review and approve the methodology documents before creating Define prompts.
+Review and approve the Define prompts before creating Prepare prompts.
 
 ## Methodology review
 - [x] docs/methodology.md
 - [x] docs/getting-started.md
 - [x] docs/workflow.md
 - [x] docs/human-approval-gates.md
+- [x] Human approval
+
+## Define review
+- [x] Problem Discovery
+- [x] Product Specification
+- [x] Cross Review
+- [x] User Stories
+- [x] Technology Stack
 - [ ] Human approval
