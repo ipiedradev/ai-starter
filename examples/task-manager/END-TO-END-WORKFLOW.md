@@ -158,6 +158,38 @@ Read .ai-starter/prompts/02-prepare/02-agent-instructions.md and relevant projec
 Generate concise project instructions with actual commands.
 ```
 
+### 2.2.1 Create specialized subagents (recommended before bootstrap)
+
+After architecture and agent instructions are approved, and before step 2.3, follow [Subagents Guide](../../docs/subagents.md). Ask the human which roles are needed. For the Standard profile, propose all five roles; adapt to project scope.
+
+Copy the selected definitions from .ai-starter/templates/subagents/claude/ into .claude/agents/ in the project root:
+
+| Agent | Template | Purpose |
+| --- | --- | --- |
+| Frontend | [frontend-engineer](../../templates/subagents/claude/frontend-engineer.md) | Approved UI work |
+| Backend | [backend-engineer](../../templates/subagents/claude/backend-engineer.md) | Approved API and persistence work |
+| CI | [ci-engineer](../../templates/subagents/claude/ci-engineer.md) | Approved bootstrap and CI tasks |
+| QA | [qa-reviewer](../../templates/subagents/claude/qa-reviewer.md) | Independent read-only verification review |
+| Security | [security-owasp](../../templates/subagents/claude/security-owasp.md) | Independent read-only OWASP review |
+
+```text
+Read .ai-starter/docs/subagents.md, AGENTS.md and docs/architecture.md.
+Propose the frontend, backend, CI, QA and OWASP security subagents.
+After my approval, create their project-level definitions in
+.claude/agents/ using the supplied templates.
+Adapt instructions to the approved architecture and stack.
+Restrict QA and security to Read, Glob and Grep.
+Do not overwrite existing definitions without approval.
+Report paths, responsibilities and tool permissions.
+Verify that Claude Code recognizes the definitions, or mark this
+check pending if the client cannot be inspected.
+Do not start implementation yet.
+```
+
+**Checkpoint:** human reviews role definitions and permissions before delegation. If using another coding client, adapt to its native agent configuration. If specialists are unnecessary, record the rationale for skipping them.
+
+Use CI during Prepare, frontend/backend after G03, and QA/security during verification and Review. See section 10 for delegation guidance.
+
 ### 2.3 [project bootstrap](../../prompts/02-prepare/03-project-bootstrap.md)
 
 **Output:** Runnable repository (to be generated).
