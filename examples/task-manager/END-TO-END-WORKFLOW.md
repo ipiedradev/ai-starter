@@ -2,24 +2,88 @@
 
 A practical reference for starting a project and delivering its first vertical slice. This is an illustrative walkthrough, not an execution report. No sample approval or test has actually passed.
 
-## 0. Project setup
+## 0. Project initialization — create the initial documents
 
-Read [Getting Started](../../docs/getting-started.md), [Methodology](../../docs/methodology.md), [Workflow](../../docs/workflow.md), [Human Approval Gates](../../docs/human-approval-gates.md) and [Standard profile](../../profiles/standard.md).
+Start here with an empty project, before running the lifecycle. Read [Getting Started](../../docs/getting-started.md), [Methodology](../../docs/methodology.md), [Workflow](../../docs/workflow.md), [Human Approval Gates](../../docs/human-approval-gates.md) and [Standard profile](../../profiles/standard.md).
 
-Create a separate Git repository. Copy framework prompts, templates, profiles and methodology into .ai-starter/. Keep product artifacts in docs/ and project-specific AGENTS.md, CLAUDE.md and CHECKLIST.md at the root. Do not reuse the framework release checklist as project state. Setup is manual.
+### 0.1 Create the repository and copy the framework
 
-Open your coding agent at the project root. The following examples are natural-language prompts, not CLI commands.
+Create a separate Git repository. Copy framework prompts, templates, profiles and methodology into .ai-starter/. Keep project documents in docs/. Do not reuse the framework release checklist as project state. Setup is manual.
+
+### 0.2 Create the initial project files
+
+Run this prompt from the new project root, before invoking the orchestrator:
 
 ```text
-Read .ai-starter/prompts/00-orchestrator.md and .ai-starter/docs/methodology.md.
+Initialize the documentation for a new project named Task Manager.
+Read .ai-starter/docs/methodology.md and .ai-starter/templates/.
+Inspect existing files first and do not overwrite existing content.
+
+Create docs/problem.md from the problem template.
+Initial problem: users need to remember personal tasks without losing
+them on restart. Mark this statement as a draft requiring confirmation.
+
+Create docs/spec.md, docs/qa.md, docs/stories.md, docs/stack.md,
+docs/architecture.md, docs/quality-gates.md and docs/learnings.md
+from their corresponding templates. Leave unknown sections PENDING.
+Create a project-specific CHECKLIST.md with Phase 0, Define, Prepare,
+Build, Review and Learn, and G01–G04 all pending.
+Create minimal AGENTS.md pointing to the methodology, checklist and
+orchestrator; mark stack, architecture and commands pending.
+Create CLAUDE.md importing AGENTS.md.
+Do not install dependencies, implement code, invent requirements,
+or record approvals. Report the created files and stop for review.
+```
+
+| Initial file | Source template or reference | When completed |
+| --- | --- | --- |
+| docs/problem.md | [problem template](../../templates/problem.md) / [sample](docs/problem.md) | Define 1.1: interview and confirm problem |
+| docs/spec.md | [spec template](../../templates/spec.md) / [sample](docs/spec.md) | Define 1.2: product specification |
+| docs/qa.md | [qa template](../../templates/qa.md) / [sample](docs/qa.md) | Define 1.3: independent questions and answers |
+| docs/stories.md | [stories template](../../templates/stories.md) / [sample](docs/stories.md) | Define 1.4: backlog |
+| docs/stack.md | [stack template](../../templates/stack.md) / [sample](docs/stack.md) | Define 1.5: technology decisions |
+| docs/architecture.md | [architecture template](../../templates/architecture.md) | Prepare 2.1 |
+| docs/quality-gates.md | [quality gates template](../../templates/quality-gates.md) | Prepare 2.5 |
+| docs/learnings.md | [learnings template](../../templates/learnings.md) | Learn 5.1 onward |
+| AGENTS.md / CLAUDE.md | [agent instructions prompt](../../prompts/02-prepare/02-agent-instructions.md) | Prepare 2.2: replace provisional guidance |
+| CHECKLIST.md | [workflow](../../docs/workflow.md) and [gates](../../docs/human-approval-gates.md) | Updated throughout lifecycle |
+
+Expected initial layout:
+
+```text
+task-manager/
+├── .ai-starter/
+├── AGENTS.md
+├── CLAUDE.md
+├── CHECKLIST.md
+└── docs/
+    ├── problem.md
+    ├── spec.md
+    ├── qa.md
+    ├── stories.md
+    ├── stack.md
+    ├── architecture.md
+    ├── quality-gates.md
+    └── learnings.md
+```
+
+Do not create detailed story specs or plans until a story is selected. Subagent definitions are installed during Prepare if needed. Initial documents are scaffolds, not approved deliverables.
+
+### 0.3 Review initialization and start Define
+
+Confirm the initial files exist, the problem is recorded as a draft and no requirements or approvals were invented. Record Phase 0 complete only after human review. This initialization checkpoint is not a replacement for G01.
+
+```text
+Read .ai-starter/prompts/00-orchestrator.md, AGENTS.md and CHECKLIST.md.
+Read the draft docs/problem.md.
 Project: Task Manager. Profile: Standard.
-Problem: users need to remember personal tasks without losing them on restart.
-Start Define with a discovery interview. Do not implement code yet.
+Start Define with a discovery interview. Refine the existing draft
+rather than creating a duplicate. Do not implement code yet.
 ```
 
 ## Lifecycle
 
-Define → G01 → Prepare → G02 → Build (select, refine, plan → G03 → implement, verify, refactor) → Review → G04 → authorized delivery → Learn → next story.
+Phase 0 (initial documents) → Define → G01 → Prepare → G02 → Build (select, refine, plan → G03 → implement, verify, refactor) → Review → G04 → authorized delivery → Learn → next story.
 
 Follow each linked prompt in order. Obtain prompt-specific approvals in addition to the four gates. Links below point to repository files; invocations use the corresponding local project paths.
 
@@ -27,11 +91,13 @@ Follow each linked prompt in order. Obtain prompt-specific approvals in addition
 
 ### 1.1 [problem discovery](../../prompts/01-define/01-problem-discovery.md)
 
-**Output:** [docs/problem.md](docs/problem.md) (illustrative sample).
+**Input:** Draft docs/problem.md created in Phase 0.
+
+**Output:** Refined and human-approved [docs/problem.md](docs/problem.md) (illustrative sample).
 
 ```text
 Read .ai-starter/prompts/01-define/01-problem-discovery.md and relevant project artifacts.
-Interview me about the problem before proposing solutions.
+Read the existing draft docs/problem.md. Interview me about the problem before proposing solutions. Update the draft with confirmed answers and stop for approval.
 ```
 
 ### 1.2 [product specification](../../prompts/01-define/02-product-specification.md)
@@ -306,6 +372,7 @@ Repeat Build → Review → Learn for US-002 (list pending), US-003 (complete/un
 
 ## 9. Completion checklist
 
+- [ ] Phase 0 initial documents created and reviewed.
 - [ ] G01 recorded with approved Define artifacts.
 - [ ] G02 recorded with working foundation and real checks.
 - [ ] G03 recorded before each story implementation.
