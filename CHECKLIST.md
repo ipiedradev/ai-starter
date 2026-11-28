@@ -3,8 +3,8 @@
 Target: v1.0.0 | Status: In progress
 
 - [x] 00 — Repository connection
-- [ ] 01 — Repository setup (files created; human approval pending)
-- [ ] 02 — Methodology documentation
+- [x] 01 — Repository setup (human approved; settings follow-up pending)
+- [ ] 02 — Methodology documentation (files created; human approval pending)
 - [ ] 03 — Define (5 prompts)
 - [ ] 04 — Prepare (6 prompts)
 - [ ] 05 — Build (6 prompts)
@@ -26,7 +26,14 @@ Target: v1.0.0 | Status: In progress
 - [x] .gitignore
 - [x] CHECKLIST.md
 - [ ] Verify repository template setting and branch protection
-- [ ] Human approval
+- [x] Human approval
 
 ## Next action
-Review the initial files and repository settings before starting methodology documentation.
+Review and approve the methodology documents before creating Define prompts.
+
+## Methodology review
+- [x] docs/methodology.md
+- [x] docs/getting-started.md
+- [x] docs/workflow.md
+- [x] docs/human-approval-gates.md
+- [ ] Human approval
