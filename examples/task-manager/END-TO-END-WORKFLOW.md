@@ -315,3 +315,8 @@ Repeat Build → Review → Learn for US-002 (list pending), US-003 (complete/un
 - [ ] All MVP stories delivered and release decision recorded.
 
 The example is documentation only; runtime implementation and framework validation remain pending.
+
+## 10. Optional specialized subagents
+
+Follow [Subagents setup and delegation](../../docs/subagents.md). During Prepare, install selected definitions in your new project's .claude/agents/ directory. Use the [frontend](../../templates/subagents/claude/frontend-engineer.md), [backend](../../templates/subagents/claude/backend-engineer.md) and [CI](../../templates/subagents/claude/ci-engineer.md) specialists for approved implementation tasks; use [QA](../../templates/subagents/claude/qa-reviewer.md) and [OWASP security](../../templates/subagents/claude/security-owasp.md) for independent read-only review. After G03 delegate scoped US-001 tasks. During verification and review ask QA and security to return findings without edits. The parent records evidence, requests fixes when needed and stops at G04. No subagent can grant human approval.
+
