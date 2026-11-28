@@ -1,29 +1,18 @@
 # AI Starter
 
-A stack-agnostic framework for agentic software engineering.
+A stack-agnostic framework for agentic software engineering. Humans own product decisions, architecture and quality; agents assist with implementation and verification.
 
-AI agents implement software; humans remain accountable for product decisions, architecture, and quality.
+## Start here
+Read [methodology](docs/methodology.md), [getting started](docs/getting-started.md), [workflow](docs/workflow.md) and [approval gates](docs/human-approval-gates.md). Use [orchestrator](prompts/00-orchestrator.md) to propose the next step.
 
 ## Lifecycle
+Define → Prepare → Build → Review → Learn. Repeat the last three phases per story.
 
-1. Define — discover the problem, specify the product, review assumptions, and prioritize stories.
-2. Prepare — establish architecture, agent instructions, a walking skeleton, and quality gates.
-3. Build — refine one story, approve its plan, implement, verify, and refactor.
-4. Review — independently review changes and obtain human approval.
-5. Learn — capture lessons and improve instructions before the next story.
+## Contents
+24 specialized prompts in prompts/, 12 reusable templates in templates/, three adoption profiles in profiles/, and an illustrative [Task Manager example](examples/task-manager/README.md).
 
-## Getting started
-
-This framework is under development. See [CHECKLIST.md](CHECKLIST.md) for the implementation roadmap. Prompts, templates, and examples will be added incrementally.
-
-## Principles
-
-- Explicit architecture and reusable reference implementations.
-- Small, verifiable vertical slices.
-- Human approval before implementation and merge.
-- Automated checks complement, but do not replace, human review.
-- No fabricated verification results.
+## Status
+Pre-release. Prompt execution and end-to-end validation are pending; example is documentation only. See [CHECKLIST.md](CHECKLIST.md). No CLI or installer yet.
 
 ## License
-
 MIT.
